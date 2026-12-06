@@ -2,359 +2,211 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WeekSpark — A Weekly Calendar That Feels Like Yours</title>
-<meta name="description" content="WeekSpark is a weekly calendar app for iPhone with notes, checklists, alarms, color categories and important dates — available in 15 languages with each country's holidays built in. One-time purchase, no subscription, no login.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeekSpark — Your week, finally clear</title>
+<meta name="description" content="WeekSpark is a weekly calendar for iPhone with a Home Screen widget, color categories, checklists, alarms and important dates, in 15 languages with local holidays. No ads, no subscription.">
+<link rel="icon" href="assets/icon-256.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
 <style>
-  :root {
-    color-scheme: light dark;
-    --bg: #F5F1E8;
-    --ink: #211F1B;
-    --ink-soft: #6B6658;
-    --ink-faint: #8F8A78;
-    --card: #ffffff;
-    --card-alt: #F5F1E8;
-    --border: #DCD5C3;
-    --accent: #C08552;
-    --gold: #A87A1E;
-    --gold-soft: #F3E3BE;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #161513;
-      --ink: #F2EEE4;
-      --ink-soft: #B4AE9E;
-      --ink-faint: #8C8778;
-      --card: #211F1B;
-      --card-alt: #2A2823;
-      --border: #403C33;
-      --accent: #E0A472;
-      --gold: #E8C468;
-      --gold-soft: #3A331E;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    padding: 0 20px;
-  }
-  main { max-width: 1040px; margin: 0 auto; }
-
-  /* Hero */
-  .hero {
-    padding: 64px 0 40px;
-    text-align: center;
-  }
-  .hero img.icon {
-    width: 96px;
-    height: 96px;
-    border-radius: 22px;
-    box-shadow: 0 8px 28px rgba(0,0,0,0.18);
-    margin-bottom: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0 0 10px;
-  }
-  .hero .star { color: var(--gold); }
-  .hero p.tagline {
-    font-size: 1.2rem;
-    color: var(--ink-soft);
-    max-width: 560px;
-    margin: 0 auto 28px;
-  }
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-  .badge {
-    border: 1.5px solid var(--border);
-    background: var(--card);
-    border-radius: 999px;
-    padding: 7px 16px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink-soft);
-  }
-
-  /* Sections */
-  section { padding: 48px 0; }
-  h2 {
-    font-size: 1.6rem;
-    font-weight: 800;
-    text-align: center;
-    margin: 0 0 8px;
-  }
-  .section-sub {
-    text-align: center;
-    color: var(--ink-faint);
-    font-size: 0.95rem;
-    margin: 0 0 36px;
-  }
-
-  /* Feature grid */
-  .features {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 16px;
-  }
-  .feature {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-  }
-  .feature .emoji { font-size: 1.6rem; display: block; margin-bottom: 10px; }
-  .feature h3 { font-size: 1rem; margin: 0 0 6px; }
-  .feature p { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
-
-  /* Screenshot gallery */
-  .gallery {
-    display: flex;
-    gap: 18px;
-    overflow-x: auto;
-    padding: 6px 6px 18px;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-  }
-  .gallery img {
-    flex: 0 0 auto;
-    height: 460px;
-    width: auto;
-    max-width: 85vw;
-    border-radius: 18px;
-    border: 1px solid var(--border);
-    scroll-snap-align: start;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-  }
-
-  /* Languages */
-  .langs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-  }
-  .lang-chip {
-    background: var(--card-alt);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 0.85rem;
-    color: var(--ink);
-  }
-
-  /* Pricing / CTA */
-  .cta {
-    text-align: center;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 40px 24px;
-  }
-  .cta h2 { margin-bottom: 14px; }
-  .cta p { color: var(--ink-soft); max-width: 480px; margin: 0 auto 22px; }
-  .price-pill {
-    display: inline-block;
-    background: var(--gold-soft);
-    color: var(--gold);
-    font-weight: 700;
-    border-radius: 999px;
-    padding: 9px 22px;
-    font-size: 0.95rem;
-  }
-
-  /* App Store badge (Apple's official artwork, unmodified) */
-  .store-badge { display: inline-block; line-height: 0; border-radius: 10px; }
-  .store-badge img { height: 60px; width: auto; display: block; }
-  .store-badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  .hero .store-badge { margin: 4px 0 22px; }
-  .cta .store-badge { margin-top: 22px; }
-  .cta p.price-note { color: var(--ink); font-weight: 600; margin: 14px auto 0; }
-  .more-apps { text-align: center; margin: 40px 0 0; }
-  .more-apps a { display: inline-block; font-weight: 600; text-decoration: none; color: var(--accent); padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border); }
-  .more-apps a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-  .feature.new { border-color: var(--accent); }
-  .feature .new-tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-left: 6px;
-    vertical-align: 2px;
-  }
-
-  footer {
-    text-align: center;
-    padding: 40px 0 56px;
-    color: var(--ink-faint);
-    font-size: 0.85rem;
-  }
-  footer a { color: var(--accent); }
-
-  @media (max-width: 600px) {
-    .gallery img { height: 380px; }
-  }
+:root { color-scheme: dark light;
+  --bg:#0a0908; --bg2:#2a1f18; --bg3:#120f0d; --accent:#FF8A3D; --accent-text:#FF8A3D; --text:#F2EDE6; --muted:#D8D2C8; --dim:#8A8378; --foot:#6f685f;
+  --bar:rgba(10,9,8,.72); --hair:rgba(255,255,255,.06); --hair2:rgba(255,255,255,.05); --card:rgba(255,255,255,.03);
+  --phone:#0b0908; --phone-line:rgba(255,255,255,.12); --shadow:rgba(0,0,0,.6); --shot-shadow:rgba(0,0,0,.55);
+  --art:#16110e; --bubble:#2a211b; }
+@media (prefers-color-scheme: light) {
+  :root { --bg:#f7f2ea; --bg2:#ffe2c8; --bg3:#f7f2ea; --accent:#E8701E; --accent-text:#B5500F; --text:#211F1B; --muted:#4f4a42; --dim:#6B6658; --foot:#6B6658;
+    --bar:rgba(247,242,234,.8); --hair:rgba(0,0,0,.08); --hair2:rgba(0,0,0,.07); --card:rgba(255,255,255,.7);
+    --phone:#1a1512; --phone-line:rgba(0,0,0,.18); --shadow:rgba(80,50,20,.28); --shot-shadow:rgba(80,50,20,.25);
+    --art:#fffaf3; --bubble:#f1e6d8; }
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; }
+html { background:var(--bg); }
+body { background:radial-gradient(120% 90% at 50% -10%, var(--bg2) 0%, var(--bg3) 45%, var(--bg) 100%) no-repeat; background-color:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.topbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:12px 20px;
+  background:var(--bar); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--hair); font-size:14px; }
+.topbar .home { text-decoration:none; color:var(--muted); }
+.topbar .home:hover { color:var(--accent-text); }
+.lang { display:inline-flex; border:1px solid rgba(255,138,61,.45); border-radius:999px; overflow:hidden; }
+.lang button { background:none; border:0; padding:5px 12px; font:inherit; font-weight:700; font-size:13px; letter-spacing:.04em; color:var(--muted); cursor:pointer; }
+.lang button[aria-pressed="true"] { background:rgba(255,138,61,.18); color:var(--accent-text); }
+.lang button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+.hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding:64px 0 40px; }
+.wordmark { display:flex; align-items:center; gap:16px; font-size:46px; font-weight:700; margin-bottom:16px; letter-spacing:-.01em; }
+.wordmark img { width:72px; height:72px; border-radius:16px; box-shadow:0 8px 28px var(--shadow); }
+.tag { font-size:26px; font-weight:700; margin:0 0 12px; }
+.intro { font-size:17px; line-height:1.6; color:var(--muted); margin:0 0 28px; max-width:460px; }
+.badge { display:inline-block; line-height:0; border-radius:10px; }
+.badge img { height:50px; width:auto; display:block; }
+.badge:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.facts { margin:16px 0 0; font-size:14px; color:var(--dim); }
+.phone { justify-self:center; width:300px; aspect-ratio:886/1920; border-radius:46px; padding:10px; background:var(--phone);
+  border:1px solid var(--phone-line); box-shadow:0 30px 80px var(--shadow), 0 0 60px rgba(255,138,61,.10); }
+.phone video { width:100%; height:100%; object-fit:cover; border-radius:37px; display:block; background:#120f0d; }
+.steps { padding:40px 0 24px; }
+.step { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; padding:44px 0; }
+.step + .step { border-top:1px solid var(--hair2); }
+.step > img, .step > .art { justify-self:center; width:100%; max-width:300px; border-radius:34px; box-shadow:0 24px 60px var(--shot-shadow); }
+.step > img { height:auto; display:block; }
+.step.flip > img, .step.flip > .art { order:2; }
+.step .num { color:var(--accent-text); font-weight:700; font-size:13px; letter-spacing:.12em; margin-bottom:10px; }
+.step h2 { font-size:30px; line-height:1.2; margin:0 0 14px; }
+.step p { font-size:17px; line-height:1.65; color:var(--muted); margin:0; max-width:420px; }
+/* Illustrations for the two features without a screenshot */
+.art { aspect-ratio:600/1300; background:linear-gradient(180deg, rgba(255,138,61,.10), transparent 40%), var(--art); border:1px solid var(--hair);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:28px 22px; text-align:left; }
+.bubble { align-self:stretch; background:var(--bubble); border-radius:20px 20px 20px 6px; padding:16px 18px; font-size:16px; line-height:1.7; color:var(--text); }
+.bubble b { display:block; margin-bottom:2px; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.chip { font-size:13px; font-weight:600; padding:6px 12px; border-radius:999px; border:1px solid rgba(255,138,61,.45); color:var(--accent-text); }
+.lock { width:92px; height:92px; color:var(--accent); }
+.checks { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px; font-size:16px; font-weight:600; }
+.checks li::before { content:"✓"; color:var(--accent-text); font-weight:800; margin-right:10px; }
+.end { text-align:center; padding:40px 0 72px; }
+.promise { max-width:560px; margin:0 auto 32px; padding:28px 24px; border-radius:20px;
+  background:linear-gradient(135deg, rgba(255,176,102,.12), rgba(193,84,26,.10)); border:1px solid rgba(255,138,61,.45); }
+.promise .big { font-size:24px; font-weight:700; line-height:1.35; margin-bottom:10px; }
+.promise .big span { color:var(--accent-text); }
+.promise .small { font-size:15px; color:var(--muted); line-height:1.6; }
+.pricing { max-width:380px; margin:0 auto 32px; padding:28px 24px; border-radius:20px; background:var(--card); border:1px solid rgba(255,138,61,.25); }
+.pricing .trial { display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(255,138,61,.14); color:var(--accent-text); font-size:12px; font-weight:700; letter-spacing:.04em; margin-bottom:14px; }
+.pricing .price { font-size:22px; font-weight:700; line-height:1.35; margin-bottom:8px; }
+.pricing .note { font-size:13px; color:var(--dim); line-height:1.5; }
+.more { display:inline-block; margin-top:18px; font-size:14px; color:var(--muted); text-decoration:none; }
+.more:hover { color:var(--accent-text); }
+.footer { margin-top:44px; font-size:13px; color:var(--foot); line-height:1.8; }
+.footer a { color:var(--dim); }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; gap:36px; padding:40px 0 16px; text-align:center; }
+  .hero .text { display:flex; flex-direction:column; align-items:center; }
+  .wordmark { font-size:36px; gap:12px; }
+  .wordmark img { width:56px; height:56px; border-radius:13px; }
+  .tag { font-size:22px; }
+  .phone { width:250px; }
+  .step, .step.flip { grid-template-columns:1fr; gap:24px; padding:36px 0; text-align:center; }
+  .step.flip > img, .step.flip > .art { order:0; }
+  .step > img, .step > .art { max-width:250px; }
+  .art { text-align:left; }
+  .step p { margin:0 auto; }
+  .step h2 { font-size:25px; }
+}
 </style>
 </head>
 <body>
-<main>
-
-  <div class="hero">
-    <img class="icon" src="assets/icon.png" alt="WeekSpark app icon">
-    <h1>Week<span class="star">✦</span>Spark</h1>
-    <p class="tagline">A weekly calendar that feels like yours — notes, checklists, alarms and the dates you never want to forget, in 15 languages.</p>
-    <div class="badges">
-      <span class="badge">iPhone</span>
-      <span class="badge">15 languages</span>
-      <span class="badge">No login required</span>
-      <span class="badge">No subscription</span>
+<div class="topbar"><a class="home" href="https://darosel.github.io/darosel-apps/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="sv" lang="sv" aria-pressed="false">SV</button></span></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="text">
+      <div class="wordmark"><img src="assets/icon-256.png" alt="" width="72" height="72">WeekSpark</div>
+      <p class="tag" data-t="tag">Your week, finally clear</p>
+      <p class="intro" data-t="intro">A weekly calendar for the whole family: notes, checklists, alarms and important dates, with each country’s holidays built in.</p>
+      <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a>
+      <p class="facts" data-t="facts">iPhone · 15 languages · No ads · No subscription</p>
     </div>
+    <div class="phone"><video src="assets/video/preview.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="1386" aria-label="WeekSpark preview video" data-t-aria="videoAria"></video></div>
+  </header>
+  <main class="steps">
+  <section class="step">
+    <img data-shot="widget" src="assets/screens/en-widget.jpg" alt="The WeekSpark widget on the Home Screen with today and tomorrow" data-t-alt="s1alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">01</div><h2 data-t="s1h">Your day on the Home Screen</h2><p data-t="s1p">The widget shows today and tomorrow, with times, checklists and upcoming birthdays. One glance at your phone and you know what’s next.</p></div>
+  </section>
+  <section class="step flip">
+    <img data-shot="categories" src="assets/screens/en-categories.jpg" alt="Color categories with upcoming notes in one color" data-t-alt="s2alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">02</div><h2 data-t="s2h">Color categories</h2><p data-t="s2p">Give each color a name, like Work, School or Training. Then see what’s on today, month by month, or everything at once.</p></div>
+  </section>
+  <section class="step">
+    <img data-shot="checklists" src="assets/screens/en-checklists.jpg" alt="A packing list opened full screen" data-t-alt="s3alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">03</div><h2 data-t="s3h">Checklists for everything</h2><p data-t="s3p">Shopping, packing, Christmas gifts. Tick things off as you go, and open the list full screen when it gets long.</p></div>
+  </section>
+  <section class="step flip">
+    <div class="art" role="img" aria-label="A shopping list sent as a message" data-t-aria="s4alt">
+      <div class="bubble"><b data-t="s4list">🛒 Groceries</b><span data-t="s4items">☐ Milk<br>☐ Bread<br>☐ Coffee</span></div>
+      <div class="chips"><span class="chip">SMS</span><span class="chip">WhatsApp</span></div>
+    </div>
+    <div><div class="num">04</div><h2 data-t="s4h">Share with the family</h2><p data-t="s4p">Send a list or a note by SMS or WhatsApp. It arrives as plain text that anyone can read, and if they have WeekSpark, a pasted list becomes a checklist again.</p></div>
+  </section>
+  <section class="step">
+    <img data-shot="dates" src="assets/screens/en-dates.jpg" alt="Important dates with birthdays and a countdown" data-t-alt="s5alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">05</div><h2 data-t="s5h">Important dates, every year</h2><p data-t="s5p">Birthdays and anniversaries come back every year, with the age and a countdown. Never forget a birthday again.</p></div>
+  </section>
+  <section class="step flip">
+    <img data-shot="notes" src="assets/screens/en-notes.jpg" alt="Notes with times and an alarm going off" data-t-alt="s6alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">06</div><h2 data-t="s6h">Notes with time, color and alarm</h2><p data-t="s6p">Add a time, pick a color, set an alarm, and repeat it every day, every week, every other week or every month.</p></div>
+  </section>
+  <section class="step">
+    <img data-shot="languages" src="assets/screens/en-languages.jpg" alt="The language menu with 15 languages" data-t-alt="s7alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">07</div><h2 data-t="s7h">15 languages, local holidays</h2><p data-t="s7p">Choose from 15 languages. Each one comes with its country’s public holidays, marked right in your week.</p></div>
+  </section>
+  <section class="step flip">
+    <img data-shot="theme" src="assets/screens/en-theme.jpg" alt="The same week in dark and light mode" data-t-alt="s8alt" loading="lazy" width="600" height="1298">
+    <div><div class="num">08</div><h2 data-t="s8h">Light or dark</h2><p data-t="s8p">Switch between light and dark mode with one tap, whenever you like.</p></div>
+  </section>
+  <section class="step">
+    <div class="art" role="img" aria-label="A lock: no account, no ads, saved on your phone" data-t-aria="s9alt">
+      <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4"/><path d="M12 17v1.6"/></svg>
+      <ul class="checks"><li data-t="s9c1">No account</li><li data-t="s9c2">No ads</li><li data-t="s9c3">Saved on your phone</li></ul>
+    </div>
+    <div><div class="num">09</div><h2 data-t="s9h">Private by design</h2><p data-t="s9p">No account and no login. Your notes are saved on your phone, and WeekSpark collects no data about you.</p></div>
+  </section>
+  </main>
+  <div class="end">
+    <div class="promise"><div class="big" data-th="promiseBig">No ads. <span>No subscription.</span></div><div class="small" data-t="promiseSmall">Never an ad in your week, and never a monthly fee. Try it free for 7 days, and pay once if you want to keep it.</div></div>
+    <div class="pricing"><div class="trial" data-t="trialPill">7-DAY FREE TRIAL</div><div class="price" data-t="price">Free for 7 days, then a one-time unlock</div><div class="note" data-t="priceNote">All features are included during the trial. No subscription: pay once, use it forever.</div></div>
+    <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a><br>
+    <a class="more" href="https://darosel.github.io/darosel-apps/" data-t="more">More apps from Darosel ›</a>
+    <div class="footer">© 2026 WeekSpark · Daniel, Darosel.Apps<br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a> · <a href="privacy.html#en" data-href="privacy" data-t="privacy">Privacy</a> · <a href="support.html#en" data-href="support" data-t="support">Support</a></div>
   </div>
-
-  <section>
-    <h2>Built around how a week actually feels</h2>
-    <p class="section-sub">Not another meetings-and-work calendar — WeekSpark is for the everyday rhythm.</p>
-    <div class="features">
-      <div class="feature">
-        <span class="emoji">📝</span>
-        <h3>Notes with color &amp; alarms</h3>
-        <p>Add a note to any day, color-code it, set a time, and get an alarm — with or without sound.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">✅</span>
-        <h3>Checklists</h3>
-        <p>Turn any note into a checklist for groceries, packing, or a to-do list you can tick off.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">🔁</span>
-        <h3>Recurring items</h3>
-        <p>Daily, weekly, every other week, or monthly — set it once and it keeps showing up.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">✦</span>
-        <h3>Important dates, automatically</h3>
-        <p>Birthdays, anniversaries and engagements are entered once and return every year, marked in gold.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">🌍</span>
-        <h3>15 languages, real holidays</h3>
-        <p>Each country's public holidays are calculated automatically — including moving dates like Easter, Lunar New Year and Eid.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">🔍</span>
-        <h3>Search everything</h3>
-        <p>Find any note across every week instantly.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">🌙</span>
-        <h3>Light &amp; dark mode</h3>
-        <p>Switch anytime — WeekSpark follows your preference.</p>
-      </div>
-      <div class="feature new">
-        <span class="emoji">🎨</span>
-        <h3>Color categories<span class="new-tag">New</span></h3>
-        <p>Name each color — Work, Family, Sport — and see every note in that color in one place.</p>
-      </div>
-      <div class="feature new">
-        <span class="emoji">📋</span>
-        <h3>Bigger checklists<span class="new-tag">New</span></h3>
-        <p>Open any checklist full screen. Checked items move to “Done”, and you can lock a list while you shop.</p>
-      </div>
-      <div class="feature new">
-        <span class="emoji">💬</span>
-        <h3>Share lists with family<span class="new-tag">New</span></h3>
-        <p>Send a checklist by message, email or WhatsApp — the receiver pastes it into WeekSpark. No accounts.</p>
-      </div>
-      <div class="feature new">
-        <span class="emoji">⋯</span>
-        <h3>Note menu<span class="new-tag">New</span></h3>
-        <p>Move or copy a note to another day, make it repeat, set an alarm, or share it.</p>
-      </div>
-      <div class="feature">
-        <span class="emoji">🔒</span>
-        <h3>Private by design</h3>
-        <p>No account, no cloud sync, nothing collected. Your week stays on your device.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>See it in action</h2>
-    <p class="section-sub">Week view, month view, checklists, alarms and more.</p>
-    <!--
-      Screenshots: files live in assets/screenshots/. To replace one, overwrite the file with the
-      same name. To add one, copy a line below and change src + alt. Ready-made slots for the 1.3
-      screens are commented out at the end — drop the PNG in and remove the comment markers.
-      Recommended: portrait PNG, at least 1170 px tall.
-    -->
-    <div class="gallery">
-      <img src="assets/screenshots/01_language.png" alt="Language selection screen in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/02_week.png" alt="Week view in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/03_month.png" alt="Month view in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/04_important_dates.png" alt="Important dates screen in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/05_holiday.png" alt="Automatic holiday in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/06_alarm.png" alt="Setting an alarm in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/07_search.png" alt="Search in WeekSpark" loading="lazy">
-      <img src="assets/screenshots/08_theme.png" alt="Light and dark theme comparison in WeekSpark" loading="lazy">
-      <!-- <img src="assets/screenshots/09_categories.png" alt="Color categories in WeekSpark" loading="lazy"> -->
-      <!-- <img src="assets/screenshots/10_checklist_expanded.png" alt="Full-screen checklist in WeekSpark" loading="lazy"> -->
-    </div>
-  </section>
-
-  <section>
-    <h2>Available in</h2>
-    <div class="langs">
-      <span class="lang-chip">Svenska</span>
-      <span class="lang-chip">Suomi</span>
-      <span class="lang-chip">Norsk</span>
-      <span class="lang-chip">Dansk</span>
-      <span class="lang-chip">English</span>
-      <span class="lang-chip">Deutsch</span>
-      <span class="lang-chip">Français</span>
-      <span class="lang-chip">Español</span>
-      <span class="lang-chip">Português</span>
-      <span class="lang-chip">Bahasa Indonesia</span>
-      <span class="lang-chip">中文</span>
-      <span class="lang-chip">日本語</span>
-      <span class="lang-chip">한국어</span>
-      <span class="lang-chip">हिन्दी</span>
-      <span class="lang-chip">العربية</span>
-    </div>
-  </section>
-
-  <section>
-    <div class="cta">
-      <h2>One purchase. Yours forever.</h2>
-      <p>Try WeekSpark free for 7 days. After that, a single one-time payment unlocks it for good — every future update included. No subscription, nothing recurring.</p>
-      <span class="price-pill">Free 7-day trial → one-time unlock</span>
-      <p class="price-note">59 SEK one-time purchase in Sweden, local price elsewhere. No subscription.</p>
-      <div>
-      <a class="store-badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store">
-        <img src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" width="180" height="60">
-      </a>
-      </div>
-    </div>
-  </section>
-
-  <p class="more-apps"><a href="https://darosel.github.io/darosel-apps/">More apps from Darosel.Apps</a></p>
-
-  <footer>
-    <p>WeekSpark is built and maintained by Daniel (<a href="https://darosel.github.io/darosel-apps/">Darosel.Apps</a>).</p>
-    <p><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a> · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></p>
-  </footer>
-
-</main>
+</div>
+<script>
+(()=>{const SV={
+tag:"Din vecka, äntligen tydlig",
+intro:"En veckokalender för hela familjen: anteckningar, checklistor, larm och viktiga datum, med varje lands helgdagar inbyggda.",
+facts:"iPhone · 15 språk · Ingen reklam · Ingen prenumeration",
+badgeAria:"Hämta WeekSpark i App Store",badgeAlt:"Hämta i App Store",videoAria:"Förhandsvideo för WeekSpark",
+s1h:"Dagen på hemskärmen",s1p:"Widgeten visar idag och imorgon, med tider, checklistor och kommande födelsedagar. En blick på telefonen och du vet vad som händer härnäst.",s1alt:"WeekSparks widget på hemskärmen med idag och imorgon",
+s2h:"Färgkategorier",s2p:"Ge varje färg ett namn, som Jobb, Skola eller Träning. Se sedan vad som gäller idag, månad för månad eller allt på en gång.",s2alt:"Färgkategorier med kommande anteckningar i en färg",
+s3h:"Checklistor för allt",s3p:"Inköp, packning och julklappar. Bocka av allt eftersom, och öppna listan i helskärm när den blir lång.",s3alt:"En checklista öppnad i helskärm",
+s4h:"Dela med familjen",s4p:"Skicka en lista eller anteckning via SMS eller WhatsApp. Den kommer fram som vanlig text som alla kan läsa, och har mottagaren WeekSpark blir en inklistrad lista en checklista igen.",s4alt:"En inköpslista skickad som meddelande",s4list:"🛒 Inköp",
+s5h:"Viktiga datum, varje år",s5p:"Födelsedagar och bemärkelsedagar kommer tillbaka varje år, med ålder och nedräkning. Glöm aldrig en födelsedag igen.",s5alt:"Viktiga datum med födelsedagar och nedräkning",
+s6h:"Anteckningar med tid, färg och larm",s6p:"Lägg till en tid, välj en färg, sätt ett larm och upprepa varje dag, varje vecka, varannan vecka eller varje månad.",s6alt:"Anteckningar med tider och ett larm som ringer",
+s7h:"15 språk med lokala helgdagar",s7p:"Välj bland 15 språk. Varje språk har sitt lands helgdagar inbyggda, markerade direkt i veckan.",s7alt:"Språkmenyn med 15 språk",
+s8h:"Ljust eller mörkt",s8p:"Växla mellan ljust och mörkt läge med ett tryck, när du vill.",s8alt:"Samma vecka i mörkt och ljust läge",
+s9h:"Privat från början",s9p:"Inget konto och ingen inloggning. Dina anteckningar sparas på telefonen, och WeekSpark samlar inte in några uppgifter om dig.",s9alt:"Ett lås: inget konto, ingen reklam, sparas på telefonen",
+s9c1:"Inget konto",s9c2:"Ingen reklam",s9c3:"Sparas på telefonen",
+promiseSmall:"Aldrig en annons i din vecka och aldrig en månadsavgift. Prova gratis i 7 dagar och betala en gång om du vill behålla appen.",
+trialPill:"7 DAGAR GRATIS",price:"Gratis i 7 dagar, sedan ett engångsköp på 59 kr",priceNote:"Alla funktioner ingår under provperioden. Ingen prenumeration: betala en gång och använd appen för alltid.",
+more:"Fler appar från Darosel ›",privacy:"Sekretess",support:"Support"};
+const SVH={promiseBig:"Ingen reklam. <span>Ingen prenumeration.</span>",s4items:"☐ Mjölk<br>☐ Bröd<br>☐ Kaffe"};
+const SVBADGE="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/sv-se",ENBADGE="assets/badges/download-on-the-app-store.svg";
+const EN={},ENH={},ENA={},ENALT={};
+document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(k in SVH)ENH[k]=e.innerHTML;else EN[k]=e.textContent});
+document.querySelectorAll('[data-th]').forEach(e=>{ENH[e.dataset.th]=e.innerHTML});
+document.querySelectorAll('[data-t-aria]').forEach(e=>{ENA[e.dataset.tAria]=e.getAttribute('aria-label')});
+document.querySelectorAll('[data-t-alt]').forEach(e=>{ENALT[e.dataset.tAlt]=e.alt});
+const pick=(sv,k,svd,end)=>sv&&svd[k]!=null?svd[k]:end[k];
+const apply=l=>{const sv=l==='sv';
+ document.documentElement.lang=l;
+ document.title=sv?'WeekSpark — Din vecka, äntligen tydlig':'WeekSpark — Your week, finally clear';
+ document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(k in SVH)e.innerHTML=pick(sv,k,SVH,ENH);else e.textContent=pick(sv,k,SV,EN)});
+ document.querySelectorAll('[data-th]').forEach(e=>{e.innerHTML=pick(sv,e.dataset.th,SVH,ENH)});
+ document.querySelectorAll('[data-t-aria]').forEach(e=>{e.setAttribute('aria-label',pick(sv,e.dataset.tAria,SV,ENA))});
+ document.querySelectorAll('[data-t-alt]').forEach(e=>{e.alt=pick(sv,e.dataset.tAlt,SV,ENALT)});
+ document.querySelectorAll('img[data-shot]').forEach(i=>{i.src='assets/screens/'+l+'-'+i.dataset.shot+'.jpg'});
+ document.querySelectorAll('a[data-href]').forEach(a=>{a.href=a.dataset.href+'.html#'+l});
+ document.querySelectorAll('img.storebadge').forEach(i=>{i.onerror=()=>{i.onerror=null;i.src=ENBADGE};i.src=sv?SVBADGE:ENBADGE});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ document.querySelector('.lang').setAttribute('aria-label',sv?'Språk':'Language')};
+const norm=v=>v==='sv'||v==='en'?v:null;
+let q=null;try{q=norm(new URLSearchParams(location.search).get('lang'))}catch(e){}
+let saved=null;try{saved=norm(localStorage.getItem('lang'))}catch(e){}
+const nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+apply(q||saved||(/^sv/i.test(nav)?'sv':'en'));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;apply(l);
+ try{localStorage.setItem('lang',l)}catch(e){}
+ if(q){try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}}));})();
+</script>
 </body>
 </html>
