@@ -32,6 +32,8 @@
       if (e.getAttribute(a) !== v) e.setAttribute(a, v);
     });
     each('img.storebadge', function (e) { e.src = e.getAttribute('data-dir') + 'app-store-' + l + '.svg'; });
+    // Navet ligger på en egen domän och delar inte localStorage: språket skickas med i länken.
+    each('a[data-hub]', function (e) { e.href = 'https://daroselapps.com/?lang=' + l; });
     each('button[data-lang]', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l)); });
     var t = meta('x-title-' + l), d = meta('x-desc-' + l);
     if (t) document.title = t;

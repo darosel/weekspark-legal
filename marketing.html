@@ -107,7 +107,7 @@ a { color:inherit; }
 </style>
 </head>
 <body>
-<div class="topbar"><a class="home" href="https://darosel.github.io/darosel-apps/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="sv" lang="sv" aria-label="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button><button type="button" data-lang="nb" lang="nb" aria-label="Norsk">NO</button><button type="button" data-lang="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span></div>
+<div class="topbar"><a class="home" data-hub href="https://daroselapps.com/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="sv" lang="sv" aria-label="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button><button type="button" data-lang="nb" lang="nb" aria-label="Norsk">NO</button><button type="button" data-lang="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span></div>
 <div class="wrap">
   <header class="hero">
     <div class="text">
@@ -167,8 +167,8 @@ a { color:inherit; }
     <div class="promise"><div class="big" data-th="promiseBig">No ads. <span>No subscription.</span></div><div class="small" data-t="promiseSmall">Never an ad in your week, and never a monthly fee. Try it free for 7 days, and pay once if you want to keep it.</div></div>
     <div class="pricing"><div class="trial" data-t="trialPill">7-DAY FREE TRIAL</div><div class="price" data-t="price">Free for 7 days, then a one-time unlock</div><div class="note" data-t="priceNote">All features are included during the trial. No subscription: pay once, use it forever.</div></div>
     <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a><br>
-    <a class="more" href="https://darosel.github.io/darosel-apps/" data-t="more">More apps from Darosel ›</a>
-    <div class="footer">© 2026 WeekSpark · Daniel, Darosel.Apps<br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a> · <a href="privacy.html" data-t="privacy">Privacy</a> · <a href="support.html" data-t="support">Support</a></div>
+    <a class="more" data-hub href="https://daroselapps.com/" data-t="more">More apps from Darosel ›</a>
+    <div class="footer">© 2026 WeekSpark · Darosel.Apps<br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a> · <a href="privacy.html" data-t="privacy">Privacy</a> · <a href="support.html" data-t="support">Support</a></div>
   </div>
 </div>
 <script>
@@ -357,6 +357,7 @@ const apply=l=>{const D=T[l],H=TH[l];
  document.querySelectorAll('img[data-shot]').forEach(i=>{i.src='assets/screens/'+(l==='sv'?'sv':'en')+'-'+i.dataset.shot+'.jpg'});
  document.querySelectorAll('img.storebadge').forEach(i=>{i.src='assets/badges/app-store-'+l+'.svg'});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+ document.querySelectorAll('a[data-hub]').forEach(a=>{a.href='https://daroselapps.com/?lang='+l});
  document.querySelector('.lang').setAttribute('aria-label',LABEL[l])};
 const norm=v=>{v=String(v||'').toLowerCase();if(/^(nb|no|nn)\b/.test(v))return 'nb';v=v.split('-')[0];return LANGS.includes(v)?v:null};
 const save=l=>{try{localStorage.setItem('lang',l)}catch(e){}};

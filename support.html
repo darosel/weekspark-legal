@@ -19,6 +19,7 @@
   :root {
     color-scheme: light dark;
     --bg: #fdfcfb;
+    --bar: rgba(253,252,251,.82);
     --text: #161513;
     --muted: #5a564f;
     --accent: #C08552;
@@ -28,6 +29,7 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #161513;
+      --bar: rgba(22,21,19,.78);
       --text: #f2efe9;
       --muted: #b8b2a6;
       --accent: #d9a06f;
@@ -38,16 +40,16 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding: 0 20px;
+    padding: 0;
     background: var(--bg);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6;
   }
   main {
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
-    padding: 48px 0 80px;
+    padding: 48px 20px 80px;
   }
   h1 {
     font-size: 1.9rem;
@@ -87,25 +89,15 @@
   }
   .faq-item li { margin: 0.2em 0; }
   .ui { font-weight: 700; color: var(--text); }
-  .lang-switch {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 8px;
-  }
-  .lang-switch button {
-    color: var(--accent);
-    font: inherit;
-    cursor: pointer;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 4px 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-decoration: none;
-    background: var(--card);
-  }
-  .lang-switch button[aria-pressed="true"] { border-color: var(--accent); }
+  /* Topplist och språkknapp: samma på alla appars sidor */
+  .topbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:var(--bar); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--border); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size:14px; line-height:normal; }
+  .topbar .home { text-decoration:none; color:var(--muted); }
+  .topbar .home:hover { color:var(--accent); }
+  .lang { display:inline-flex; border:1px solid rgba(192,133,82,.45); border-radius:999px; overflow:hidden; }
+  .lang button { background:none; border:0; padding:5px 12px; font:inherit; font-weight:700; font-size:13px; letter-spacing:.04em; color:var(--muted); cursor:pointer; }
+  .lang button[aria-pressed="true"] { background:rgba(192,133,82,.18); color:var(--accent); }
+  .lang button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  @media (max-width:400px) { .topbar { padding:12px 14px; } .lang button { padding:5px 8px; } }
   [hidden] { display: none !important; }
   footer p { margin: 0.3em 0; }
   footer {
@@ -116,15 +108,9 @@
 </style>
 </head>
 <body>
+<div class="topbar"><a class="home" data-hub href="https://daroselapps.com/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language"><button type="button" data-lang="sv" lang="sv" aria-label="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button><button type="button" data-lang="nb" lang="nb" aria-label="Norsk">NO</button><button type="button" data-lang="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span></div>
 <main>
   <h1>WeekSpark</h1>
-  <nav class="lang-switch" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
-    <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
-    <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
-    <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
-    <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
-    <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
-  </nav>
 
   <section class="lang-section" lang="sv" data-l="sv" hidden>
     <p class="subtitle">Support</p>
