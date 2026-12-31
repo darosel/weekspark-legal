@@ -3,8 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy / Sekretesspolicy – WeekSpark</title>
-<meta name="description" content="WeekSpark privacy policy — in English and Swedish. WeekSpark collects no personal data.">
+<title>Privacy Policy – WeekSpark</title>
+<meta name="description" content="WeekSpark privacy policy. WeekSpark collects no personal data.">
+<meta name="x-title-sv" content="Sekretesspolicy – WeekSpark">
+<meta name="x-title-fi" content="Tietosuojakäytäntö – WeekSpark">
+<meta name="x-title-nb" content="Personvernerklæring – WeekSpark">
+<meta name="x-title-da" content="Privatlivspolitik – WeekSpark">
+<meta name="x-title-en" content="Privacy Policy – WeekSpark">
+<meta name="x-desc-sv" content="WeekSparks sekretesspolicy. WeekSpark samlar inte in några personuppgifter.">
+<meta name="x-desc-fi" content="WeekSparkin tietosuojakäytäntö. WeekSpark ei kerää henkilötietoja.">
+<meta name="x-desc-nb" content="WeekSparks personvernerklæring. WeekSpark samler ikke inn personopplysninger.">
+<meta name="x-desc-da" content="WeekSparks privatlivspolitik. WeekSpark indsamler ingen persondata.">
+<meta name="x-desc-en" content="WeekSpark privacy policy. WeekSpark collects no personal data.">
 <style>
   :root {
     color-scheme: light dark;
@@ -69,10 +79,14 @@
   li { margin: 0.5em 0; }
   .lang-switch {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin: 0 0 8px;
   }
-  .lang-switch a {
+  .lang-switch button {
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 4px 14px;
@@ -81,61 +95,24 @@
     text-decoration: none;
     background: var(--card);
   }
-  .lang-section + .lang-section {
-    margin-top: 64px;
-    padding-top: 40px;
-    border-top: 1px solid var(--border);
-  }
+  .lang-switch button[aria-pressed="true"] { border-color: var(--accent); }
+  [hidden] { display: none !important; }
+  .updated.note { margin-bottom: 0; }
   footer p { margin: 0.3em 0; }
 </style>
 </head>
 <body>
 <main>
   <h1>WeekSpark</h1>
-  <nav class="lang-switch" aria-label="Language / Språk">
-    <a href="#en" hreflang="en">English</a>
-    <a href="#sv" hreflang="sv">Svenska</a>
+  <nav class="lang-switch" aria-label="Language" data-aria-sv="Språk" data-aria-fi="Kieli" data-aria-nb="Språk" data-aria-da="Sprog" data-aria-en="Language">
+    <button type="button" data-lang="sv" lang="sv" aria-label="Svenska">Svenska</button>
+    <button type="button" data-lang="fi" lang="fi" aria-label="Suomi">Suomi</button>
+    <button type="button" data-lang="nb" lang="nb" aria-label="Norsk">Norsk</button>
+    <button type="button" data-lang="da" lang="da" aria-label="Dansk">Dansk</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English">English</button>
   </nav>
 
-  <section class="lang-section" id="en" lang="en">
-    <p class="page-title">Privacy Policy</p>
-    <p class="updated">Last updated: November 20, 2026</p>
-
-    <p>WeekSpark is a weekly calendar built to do one thing well: help you keep track of your week. The shortest summary of this page: we don’t collect any personal data about you.</p>
-
-    <h2>What we collect</h2>
-    <p>Nothing. WeekSpark has no user account, no cloud sync and no login. Everything you put into the app — notes, checklists, recurring notes, alarms, important dates and color category names — is stored only on your own device. We have no server that receives or stores that information, so we can’t see, share or lose it.</p>
-
-    <h2>Sharing and backups</h2>
-    <p>Information only leaves your phone when you choose to send it. When you share a note or checklist, or export a backup, WeekSpark opens your phone’s standard share sheet and you choose the recipient or location yourself (for example Messages, Mail, WhatsApp or Files). The transfer itself is handled by the app or service you pick — WeekSpark sends nothing anywhere else.</p>
-
-    <h2>The weather feature</h2>
-    <p>WeekSpark can show the current weather in the app’s header and in its Home Screen widget. This only happens if you allow location access when your phone asks. Before your position is used, it is rounded to two decimals — roughly one kilometer. Only that rounded position is sent directly to Open-Meteo, an open weather service, to fetch the temperature and conditions where you are. According to Open-Meteo’s own policy, they don’t collect or store personal data about you.</p>
-    <p>So that the widget can show the weather even when the app isn’t open, the rounded position is saved on your device, in a space only WeekSpark and its widget can read. It never leaves your phone except in the weather request to Open-Meteo, and is never sent to us or anyone else.</p>
-    <p>You can deny location access at any time in your phone’s settings — the rest of the app works just as before, you simply won’t see the weather.</p>
-
-    <h2>Purchases and payment</h2>
-    <p>WeekSpark is a free download with a one-time unlock. All purchases are handled entirely by Apple’s App Store — WeekSpark never receives or stores your card details or any other payment information. We only see whether the unlock has been completed, nothing more.</p>
-
-    <h2>Third parties</h2>
-    <p>WeekSpark contains no advertising, no tracking and no analytics software (such as Google Analytics or similar). Besides Open-Meteo (described above) and Apple’s App Store for purchases, the app only contacts two places, and sends no information about you to either of them:</p>
-    <ul>
-      <li><strong>The list of Darosel apps.</strong> For the “More apps” page in settings, the app downloads a public list of our other apps from darosel.github.io (GitHub Pages). It is an ordinary file download — the app sends no information about you or your notes.</li>
-      <li><strong>App updates.</strong> When the app starts, it may check via Expo, the service the app is built with, whether there is a fix to download. Only technical information such as the app version and platform is sent — nothing about you or your content.</li>
-    </ul>
-    <p>As with any request over the internet, the receiving server sees your phone’s IP address. WeekSpark does not store or use it.</p>
-
-    <h2>Children’s privacy</h2>
-    <p>WeekSpark is not directed at, or intended to collect information from, children under 13 — and it doesn’t, since the app never collects any information at all, whatever the user’s age.</p>
-
-    <h2>Changes to this policy</h2>
-    <p>If WeekSpark ever adds features such as cloud sync, accounts or other data collection, we will update this page beforehand and clearly describe what changes.</p>
-
-    <h2>Questions</h2>
-    <p>Questions about this policy? Email us at the address at the bottom of this page.</p>
-  </section>
-
-  <section class="lang-section" id="sv" lang="sv">
+  <section class="lang-section" lang="sv" data-l="sv" hidden>
     <p class="page-title">Sekretesspolicy</p>
     <p class="updated">Senast uppdaterad: 20 november 2026</p>
 
@@ -173,10 +150,166 @@
     <p>Frågor om den här policyn? Skriv till oss på e-postadressen längst ner på sidan.</p>
   </section>
 
+  <section class="lang-section" lang="fi" data-l="fi" hidden>
+    <p class="page-title">Tietosuojakäytäntö</p>
+    <p class="updated note">Jos kieliversioiden välillä on eroja, englanninkielinen versio on voimassa.</p>
+    <p class="updated">Päivitetty viimeksi: 20. marraskuuta 2026</p>
+
+    <p>WeekSpark on viikkokalenteri, joka on tehty tekemään yhden asian hyvin: auttamaan sinua pysymään kärryillä viikostasi. Lyhyesti sanottuna: emme kerää sinusta mitään henkilötietoja.</p>
+
+    <h2>Mitä tietoja keräämme</h2>
+    <p>Emme mitään. WeekSparkissa ei ole käyttäjätiliä, pilvisynkronointia eikä kirjautumista. Kaikki, mitä lisäät sovellukseen — muistiinpanot, tarkistuslistat, toistuvat muistiinpanot, hälytykset, tärkeät päivät ja värikategorioiden nimet — tallennetaan vain omalle laitteellesi. Meillä ei ole palvelinta, joka vastaanottaisi tai säilyttäisi näitä tietoja, joten emme voi nähdä, jakaa tai kadottaa niitä.</p>
+
+    <h2>Jakaminen ja varmuuskopiot</h2>
+    <p>Tiedot lähtevät puhelimestasi vain, kun itse päätät lähettää ne. Kun jaat muistiinpanon tai tarkistuslistan tai viet varmuuskopion, WeekSpark avaa puhelimen tavallisen jakovalikon ja valitset itse vastaanottajan tai sijainnin (esimerkiksi Viestit, Mail, WhatsApp tai Tiedostot). Itse siirron hoitaa valitsemasi sovellus tai palvelu — WeekSpark ei lähetä mitään muualle.</p>
+
+    <h2>Säätoiminto</h2>
+    <p>WeekSpark voi näyttää ajankohtaisen sään sovelluksen yläosassa ja kotinäytön widgetissä. Näin tapahtuu vain, jos sallit sijainnin käytön, kun puhelin kysyy sitä. Ennen kuin sijaintiasi käytetään, se pyöristetään kahteen desimaaliin eli noin kilometrin tarkkuuteen. Vain tämä pyöristetty sijainti lähetetään suoraan Open-Meteolle, avoimelle sääpalvelulle, jotta sovellus voi hakea sijaintisi lämpötilan ja sään. Open-Meteon oman käytännön mukaan se ei kerää eikä tallenna sinusta henkilötietoja.</p>
+    <p>Jotta widget voi näyttää sään silloinkin, kun sovellus ei ole auki, pyöristetty sijainti tallennetaan laitteellesi tilaan, jota vain WeekSpark ja sen widget voivat lukea. Se ei koskaan lähde puhelimestasi muuten kuin Open-Meteolle lähetettävässä sääpyynnössä, eikä sitä koskaan lähetetä meille tai kenellekään muulle.</p>
+    <p>Voit milloin tahansa estää sijainnin käytön puhelimen asetuksissa — muu sovellus toimii täysin entiseen tapaan, säätä ei vain näytetä.</p>
+
+    <h2>Ostot ja maksaminen</h2>
+    <p>WeekSpark on ilmainen ladata, ja sen saa avattua pysyvästi kertaostolla. Kaikki ostot käsittelee kokonaan Applen App Store — WeekSpark ei koskaan vastaanota tai tallenna korttitietojasi tai muita maksutietoja. Näemme vain, onko osto tehty, emme mitään muuta.</p>
+
+    <h2>Kolmannet osapuolet</h2>
+    <p>WeekSparkissa ei ole mainoksia, seurantaa eikä analytiikkaohjelmistoja (kuten Google Analyticsia tai vastaavaa). Open-Meteon (kuvattu yllä) ja ostoissa käytettävän Applen App Storen lisäksi sovellus ottaa yhteyttä vain kahteen paikkaan, eikä lähetä kumpaankaan mitään tietoja sinusta:</p>
+    <ul>
+      <li><strong>Darosel-sovellusten luettelo.</strong> Asetusten sivua ”Lisää sovelluksia” varten sovellus lataa julkisen luettelon muista sovelluksistamme osoitteesta darosel.github.io (GitHub Pages). Kyseessä on tavallinen tiedoston lataus — sovellus ei lähetä mitään tietoja sinusta tai muistiinpanoistasi.</li>
+      <li><strong>Sovelluspäivitykset.</strong> Käynnistyessään sovellus voi tarkistaa Expon kautta (palvelu, jolla sovellus on rakennettu), onko ladattavissa korjausta. Silloin lähetetään vain teknisiä tietoja, kuten sovelluksen versio ja alusta — ei mitään sinusta tai sisällöstäsi.</li>
+    </ul>
+    <p>Kuten kaikissa internetin yli tehtävissä pyynnöissä, vastaanottava palvelin näkee puhelimesi IP-osoitteen. WeekSpark ei tallenna eikä käytä sitä.</p>
+
+    <h2>Lasten yksityisyys</h2>
+    <p>WeekSparkia ei ole suunnattu alle 13-vuotiaille lapsille eikä tarkoitettu keräämään heiltä tietoja — eikä se niitä kerääkään, sillä sovellus ei koskaan kerää mitään tietoja käyttäjän iästä riippumatta.</p>
+
+    <h2>Muutokset tähän käytäntöön</h2>
+    <p>Jos WeekSparkiin joskus lisätään ominaisuuksia, kuten pilvisynkronointi, tilejä tai muuta tiedonkeruuta, päivitämme tämän sivun etukäteen ja kerromme selvästi, mikä muuttuu.</p>
+
+    <h2>Kysymyksiä</h2>
+    <p>Onko sinulla kysyttävää tästä käytännöstä? Kirjoita meille tämän sivun alareunassa olevaan sähköpostiosoitteeseen.</p>
+  </section>
+
+  <section class="lang-section" lang="nb" data-l="nb" hidden>
+    <p class="page-title">Personvernerklæring</p>
+    <p class="updated note">Ved forskjeller mellom språkversjonene gjelder den engelske.</p>
+    <p class="updated">Sist oppdatert: 20. november 2026</p>
+
+    <p>WeekSpark er en ukekalender laget for å gjøre én ting godt: hjelpe deg å holde oversikt over uken. Den korteste oppsummeringen av denne siden: Vi samler ikke inn noen personopplysninger om deg.</p>
+
+    <h2>Hva vi samler inn</h2>
+    <p>Ingenting. WeekSpark har ingen brukerkonto, ingen skysynkronisering og ingen innlogging. Alt du legger inn i appen — notater, sjekklister, gjentatte notater, alarmer, viktige datoer og navn på fargekategorier — lagres bare på din egen enhet. Vi har ingen server som mottar eller lagrer opplysningene, og kan derfor verken se, dele eller miste dem.</p>
+
+    <h2>Deling og sikkerhetskopier</h2>
+    <p>Informasjon forlater telefonen bare når du selv velger å sende den. Når du deler et notat eller en sjekkliste, eller eksporterer en sikkerhetskopi, åpner WeekSpark telefonens vanlige delingsmeny, og du velger selv mottaker eller plassering (for eksempel Meldinger, Mail, WhatsApp eller Filer). Selve overføringen håndteres av appen eller tjenesten du velger — WeekSpark sender ingenting noe annet sted.</p>
+
+    <h2>Værfunksjonen</h2>
+    <p>WeekSpark kan vise været akkurat nå øverst i appen og i widgeten på hjemskjermen. Det skjer bare hvis du gir tilgang til posisjon når telefonen spør. Før posisjonen din brukes, rundes den av til to desimaler, altså omtrent én kilometer. Bare den avrundede posisjonen sendes direkte til Open-Meteo, en åpen værtjeneste, for å hente temperatur og værforhold der du er. Ifølge Open-Meteos egne retningslinjer samler de ikke inn eller lagrer personopplysninger om deg.</p>
+    <p>For at widgeten skal kunne vise været også når appen ikke er åpen, lagres den avrundede posisjonen på enheten din, på et område som bare WeekSpark og widgeten kan lese. Den forlater aldri telefonen på annen måte enn i værforespørselen til Open-Meteo, og sendes aldri til oss eller noen andre.</p>
+    <p>Du kan når som helst slå av tilgangen til posisjon i telefonens innstillinger — resten av appen fungerer akkurat som før, du ser bare ikke været.</p>
+
+    <h2>Kjøp og betaling</h2>
+    <p>WeekSpark er gratis å laste ned og låses opp med et engangskjøp. Alle kjøp håndteres i sin helhet av Apples App Store — WeekSpark mottar eller lagrer aldri kortopplysningene dine eller annen betalingsinformasjon. Vi ser bare om opplåsingen er gjennomført, ikke noe mer.</p>
+
+    <h2>Tredjeparter</h2>
+    <p>WeekSpark inneholder ingen reklame, ingen sporing og ingen analyseprogramvare (som Google Analytics eller lignende). Utover Open-Meteo (beskrevet over) og Apples App Store ved kjøp kontakter appen bare to steder, og sender ingen opplysninger om deg til noen av dem:</p>
+    <ul>
+      <li><strong>Listen over Darosel-apper.</strong> Til siden «Flere apper» i innstillingene laster appen ned en offentlig liste over de andre appene våre fra darosel.github.io (GitHub Pages). Det er en vanlig nedlasting av en fil — appen sender ingen opplysninger om deg eller notatene dine.</li>
+      <li><strong>Appoppdateringer.</strong> Når appen starter, kan den sjekke via Expo, tjenesten appen er bygget med, om det finnes en feilretting å laste ned. Da sendes bare tekniske opplysninger som appversjon og plattform — ingenting om deg eller innholdet ditt.</li>
+    </ul>
+    <p>Som ved all trafikk over internett ser serveren som mottar forespørselen, telefonens IP-adresse. WeekSpark verken lagrer eller bruker den.</p>
+
+    <h2>Barns personvern</h2>
+    <p>WeekSpark er ikke rettet mot barn under 13 år eller ment å samle inn informasjon fra dem — og gjør det heller ikke, siden appen aldri samler inn noen informasjon i det hele tatt, uansett brukerens alder.</p>
+
+    <h2>Endringer i denne erklæringen</h2>
+    <p>Hvis WeekSpark en gang får funksjoner som skysynkronisering, kontoer eller annen datainnsamling, oppdaterer vi denne siden på forhånd og beskriver tydelig hva som endres.</p>
+
+    <h2>Spørsmål</h2>
+    <p>Har du spørsmål om denne erklæringen? Skriv til oss på e-postadressen nederst på siden.</p>
+  </section>
+
+  <section class="lang-section" lang="da" data-l="da" hidden>
+    <p class="page-title">Privatlivspolitik</p>
+    <p class="updated note">Ved forskelle mellem sprogversionerne gælder den engelske.</p>
+    <p class="updated">Sidst opdateret: 20. november 2026</p>
+
+    <p>WeekSpark er en ugekalender, der er lavet til at gøre én ting godt: hjælpe dig med at holde styr på din uge. Den korteste opsummering af denne side: Vi indsamler ingen persondata om dig.</p>
+
+    <h2>Hvad vi indsamler</h2>
+    <p>Ingenting. WeekSpark har ingen brugerkonto, ingen synkronisering med skyen og intet login. Alt, hvad du lægger ind i appen — noter, tjeklister, gentagne noter, alarmer, vigtige datoer og navne på farvekategorier — gemmes kun på din egen enhed. Vi har ingen server, der modtager eller gemmer oplysningerne, så vi kan hverken se, dele eller miste dem.</p>
+
+    <h2>Deling og sikkerhedskopier</h2>
+    <p>Oplysninger forlader kun din telefon, når du selv vælger at sende dem. Når du deler en note eller tjekliste eller eksporterer en sikkerhedskopi, åbner WeekSpark telefonens almindelige delingsmenu, og du vælger selv modtager eller placering (f.eks. Beskeder, Mail, WhatsApp eller Arkiver). Selve overførslen klares af den app eller tjeneste, du vælger — WeekSpark sender ikke noget andre steder hen.</p>
+
+    <h2>Vejrfunktionen</h2>
+    <p>WeekSpark kan vise det aktuelle vejr øverst i appen og i widgetten på hjemmeskærmen. Det sker kun, hvis du giver adgang til din lokalitet, når telefonen spørger. Før din position bruges, afrundes den til to decimaler, hvilket svarer til cirka en kilometer. Kun den afrundede position sendes direkte til Open-Meteo, en åben vejrtjeneste, for at hente temperatur og vejrforhold der, hvor du er. Ifølge Open-Meteos egen politik indsamler eller gemmer de ikke persondata om dig.</p>
+    <p>For at widgetten kan vise vejret, også når appen ikke er åben, gemmes den afrundede position på din enhed et sted, som kun WeekSpark og dens widget kan læse. Den forlader aldrig din telefon på anden måde end i vejrforespørgslen til Open-Meteo og sendes aldrig til os eller andre.</p>
+    <p>Du kan når som helst slå adgangen til lokalitet fra i telefonens indstillinger — resten af appen fungerer præcis som før, du får bare ikke vejret at se.</p>
+
+    <h2>Køb og betaling</h2>
+    <p>WeekSpark er gratis at hente og låses op med et engangskøb. Alle køb håndteres udelukkende af Apples App Store — WeekSpark modtager eller gemmer aldrig dine kortoplysninger eller andre betalingsoplysninger. Vi ser kun, om appen er låst op, ikke andet.</p>
+
+    <h2>Tredjeparter</h2>
+    <p>WeekSpark indeholder ingen reklamer, ingen sporing og ingen analysesoftware (f.eks. Google Analytics eller lignende). Ud over Open-Meteo (beskrevet ovenfor) og Apples App Store ved køb kontakter appen kun to steder og sender ingen oplysninger om dig til nogen af dem:</p>
+    <ul>
+      <li><strong>Listen over Darosel-apps.</strong> Til siden »Flere apps« i indstillingerne henter appen en offentlig liste over vores andre apps fra darosel.github.io (GitHub Pages). Det er en almindelig download af en fil — appen sender ingen oplysninger om dig eller dine noter.</li>
+      <li><strong>Appopdateringer.</strong> Når appen starter, kan den via Expo, den tjeneste appen er bygget med, tjekke, om der er en rettelse at hente. Her sendes kun tekniske oplysninger som appversion og platform — intet om dig eller dit indhold.</li>
+    </ul>
+    <p>Som ved enhver forespørgsel over internettet ser den modtagende server telefonens IP-adresse. WeekSpark hverken gemmer eller bruger den.</p>
+
+    <h2>Børns privatliv</h2>
+    <p>WeekSpark er ikke rettet mod børn under 13 år eller beregnet til at indsamle oplysninger fra dem — og det gør den heller ikke, da appen aldrig indsamler nogen oplysninger overhovedet, uanset brugerens alder.</p>
+
+    <h2>Ændringer af denne politik</h2>
+    <p>Hvis WeekSpark en dag får funktioner som synkronisering med skyen, konti eller anden dataindsamling, opdaterer vi denne side på forhånd og beskriver tydeligt, hvad der ændres.</p>
+
+    <h2>Spørgsmål</h2>
+    <p>Har du spørgsmål til denne politik? Skriv til os på e-mailadressen nederst på siden.</p>
+  </section>
+
+  <section class="lang-section" lang="en" data-l="en">
+    <p class="page-title">Privacy Policy</p>
+    <p class="updated">Last updated: November 20, 2026</p>
+
+    <p>WeekSpark is a weekly calendar built to do one thing well: help you keep track of your week. The shortest summary of this page: we don’t collect any personal data about you.</p>
+
+    <h2>What we collect</h2>
+    <p>Nothing. WeekSpark has no user account, no cloud sync and no login. Everything you put into the app — notes, checklists, recurring notes, alarms, important dates and color category names — is stored only on your own device. We have no server that receives or stores that information, so we can’t see, share or lose it.</p>
+
+    <h2>Sharing and backups</h2>
+    <p>Information only leaves your phone when you choose to send it. When you share a note or checklist, or export a backup, WeekSpark opens your phone’s standard share sheet and you choose the recipient or location yourself (for example Messages, Mail, WhatsApp or Files). The transfer itself is handled by the app or service you pick — WeekSpark sends nothing anywhere else.</p>
+
+    <h2>The weather feature</h2>
+    <p>WeekSpark can show the current weather in the app’s header and in its Home Screen widget. This only happens if you allow location access when your phone asks. Before your position is used, it is rounded to two decimals — roughly one kilometer. Only that rounded position is sent directly to Open-Meteo, an open weather service, to fetch the temperature and conditions where you are. According to Open-Meteo’s own policy, they don’t collect or store personal data about you.</p>
+    <p>So that the widget can show the weather even when the app isn’t open, the rounded position is saved on your device, in a space only WeekSpark and its widget can read. It never leaves your phone except in the weather request to Open-Meteo, and is never sent to us or anyone else.</p>
+    <p>You can deny location access at any time in your phone’s settings — the rest of the app works just as before, you simply won’t see the weather.</p>
+
+    <h2>Purchases and payment</h2>
+    <p>WeekSpark is a free download with a one-time unlock. All purchases are handled entirely by Apple’s App Store — WeekSpark never receives or stores your card details or any other payment information. We only see whether the unlock has been completed, nothing more.</p>
+
+    <h2>Third parties</h2>
+    <p>WeekSpark contains no advertising, no tracking and no analytics software (such as Google Analytics or similar). Besides Open-Meteo (described above) and Apple’s App Store for purchases, the app only contacts two places, and sends no information about you to either of them:</p>
+    <ul>
+      <li><strong>The list of Darosel apps.</strong> For the “More apps” page in settings, the app downloads a public list of our other apps from darosel.github.io (GitHub Pages). It is an ordinary file download — the app sends no information about you or your notes.</li>
+      <li><strong>App updates.</strong> When the app starts, it may check via Expo, the service the app is built with, whether there is a fix to download. Only technical information such as the app version and platform is sent — nothing about you or your content.</li>
+    </ul>
+    <p>As with any request over the internet, the receiving server sees your phone’s IP address. WeekSpark does not store or use it.</p>
+
+    <h2>Children’s privacy</h2>
+    <p>WeekSpark is not directed at, or intended to collect information from, children under 13 — and it doesn’t, since the app never collects any information at all, whatever the user’s age.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If WeekSpark ever adds features such as cloud sync, accounts or other data collection, we will update this page beforehand and clearly describe what changes.</p>
+
+    <h2>Questions</h2>
+    <p>Questions about this policy? Email us at the address at the bottom of this page.</p>
+  </section>
+
   <footer>
     <p>Darosel.Apps · <a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a></p>
-    <p><a href="marketing.html">WeekSpark</a> · <a href="support.html">Support</a></p>
+    <p><a href="marketing.html">WeekSpark</a> · <a href="support.html"><span lang="sv" data-l="sv" hidden>Support</span><span lang="fi" data-l="fi" hidden>Tuki</span><span lang="nb" data-l="nb" hidden>Support</span><span lang="da" data-l="da" hidden>Support</span><span lang="en" data-l="en">Support</span></a></p>
   </footer>
 </main>
+<script src="assets/lang.js"></script>
 </body>
 </html>

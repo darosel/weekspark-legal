@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeekSpark — Your week, finally clear</title>
 <meta name="description" content="WeekSpark is a weekly calendar for iPhone with a Home Screen widget, color categories, checklists, alarms and important dates, in 15 languages with local holidays. No ads, no subscription.">
+<meta name="x-title-sv" content="WeekSpark — Din vecka, äntligen tydlig">
+<meta name="x-title-fi" content="WeekSpark — Viikkosi vihdoin selkeänä">
+<meta name="x-title-nb" content="WeekSpark — Uken din, endelig oversiktlig">
+<meta name="x-title-da" content="WeekSpark — Din uge, endelig overskuelig">
+<meta name="x-title-en" content="WeekSpark — Your week, finally clear">
+<meta name="x-desc-sv" content="WeekSpark är en veckokalender för iPhone med widget på hemskärmen, färgkategorier, checklistor, larm och viktiga datum, på 15 språk med lokala helgdagar. Ingen reklam, ingen prenumeration.">
+<meta name="x-desc-fi" content="WeekSpark on viikkokalenteri iPhonelle: kotinäytön widget, värikategoriat, tarkistuslistat, hälytykset ja tärkeät päivät, 15 kielellä ja paikallisin pyhäpäivin. Ei mainoksia, ei tilausta.">
+<meta name="x-desc-nb" content="WeekSpark er en ukekalender for iPhone med widget på hjemskjermen, fargekategorier, sjekklister, alarmer og viktige datoer, på 15 språk med lokale helligdager. Ingen reklame, ingen abonnement.">
+<meta name="x-desc-da" content="WeekSpark er en ugekalender til iPhone med widget på hjemmeskærmen, farvekategorier, tjeklister, alarmer og vigtige datoer, på 15 sprog med lokale helligdage. Ingen reklamer, intet abonnement.">
+<meta name="x-desc-en" content="WeekSpark is a weekly calendar for iPhone with a Home Screen widget, color categories, checklists, alarms and important dates, in 15 languages with local holidays. No ads, no subscription.">
 <link rel="icon" href="assets/icon-256.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-256.png">
 <style>
@@ -79,6 +89,7 @@ a { color:inherit; }
 .more:hover { color:var(--accent-text); }
 .footer { margin-top:44px; font-size:13px; color:var(--foot); line-height:1.8; }
 .footer a { color:var(--dim); }
+@media (max-width:400px) { .topbar { padding:12px 14px; } .lang button { padding:5px 8px; } }
 @media (max-width:760px) {
   .hero { grid-template-columns:1fr; gap:36px; padding:40px 0 16px; text-align:center; }
   .hero .text { display:flex; flex-direction:column; align-items:center; }
@@ -96,14 +107,14 @@ a { color:inherit; }
 </style>
 </head>
 <body>
-<div class="topbar"><a class="home" href="https://darosel.github.io/darosel-apps/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button><button type="button" data-lang="sv" lang="sv" aria-pressed="false">SV</button></span></div>
+<div class="topbar"><a class="home" href="https://darosel.github.io/darosel-apps/">‹ Darosel.Apps</a><span class="lang" role="group" aria-label="Language"><button type="button" data-lang="sv" lang="sv" aria-label="Svenska">SV</button><button type="button" data-lang="fi" lang="fi" aria-label="Suomi">FI</button><button type="button" data-lang="nb" lang="nb" aria-label="Norsk">NO</button><button type="button" data-lang="da" lang="da" aria-label="Dansk">DA</button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button></span></div>
 <div class="wrap">
   <header class="hero">
     <div class="text">
       <div class="wordmark"><img src="assets/icon-256.png" alt="" width="72" height="72">WeekSpark</div>
       <p class="tag" data-t="tag">Your week, finally clear</p>
       <p class="intro" data-t="intro">A weekly calendar for the whole family: notes, checklists, alarms and important dates, with each country’s holidays built in.</p>
-      <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a>
+      <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a>
       <p class="facts" data-t="facts">iPhone · 15 languages · No ads · No subscription</p>
     </div>
     <div class="phone"><video src="assets/video/preview.mp4" poster="assets/video/poster.jpg" autoplay muted loop playsinline preload="metadata" width="640" height="1386" aria-label="WeekSpark preview video" data-t-aria="videoAria"></video></div>
@@ -155,13 +166,15 @@ a { color:inherit; }
   <div class="end">
     <div class="promise"><div class="big" data-th="promiseBig">No ads. <span>No subscription.</span></div><div class="small" data-t="promiseSmall">Never an ad in your week, and never a monthly fee. Try it free for 7 days, and pay once if you want to keep it.</div></div>
     <div class="pricing"><div class="trial" data-t="trialPill">7-DAY FREE TRIAL</div><div class="price" data-t="price">Free for 7 days, then a one-time unlock</div><div class="note" data-t="priceNote">All features are included during the trial. No subscription: pay once, use it forever.</div></div>
-    <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/download-on-the-app-store.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a><br>
+    <a class="badge" href="https://apps.apple.com/app/id6809785269" aria-label="Download WeekSpark on the App Store" data-t-aria="badgeAria"><img class="storebadge" src="assets/badges/app-store-en.svg" alt="Download on the App Store" data-t-alt="badgeAlt" width="150" height="50"></a><br>
     <a class="more" href="https://darosel.github.io/darosel-apps/" data-t="more">More apps from Darosel ›</a>
-    <div class="footer">© 2026 WeekSpark · Daniel, Darosel.Apps<br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a> · <a href="privacy.html#en" data-href="privacy" data-t="privacy">Privacy</a> · <a href="support.html#en" data-href="support" data-t="support">Support</a></div>
+    <div class="footer">© 2026 WeekSpark · Daniel, Darosel.Apps<br><a href="mailto:darosel.apps@gmail.com">darosel.apps@gmail.com</a> · <a href="privacy.html" data-t="privacy">Privacy</a> · <a href="support.html" data-t="support">Support</a></div>
   </div>
 </div>
 <script>
-(()=>{const SV={
+(()=>{
+// Texterna per språk; engelskan är texten i sidan. TH: texter med taggar.
+const T={sv:{
 tag:"Din vecka, äntligen tydlig",
 intro:"En veckokalender för hela familjen: anteckningar, checklistor, larm och viktiga datum, med varje lands helgdagar inbyggda.",
 facts:"iPhone · 15 språk · Ingen reklam · Ingen prenumeration",
@@ -178,34 +191,181 @@ s9h:"Privat från början",s9p:"Inget konto och ingen inloggning. Dina antecknin
 s9c1:"Inget konto",s9c2:"Ingen reklam",s9c3:"Sparas på telefonen",
 promiseSmall:"Aldrig en annons i din vecka och aldrig en månadsavgift. Prova gratis i 7 dagar och betala en gång om du vill behålla appen.",
 trialPill:"7 DAGAR GRATIS",price:"Gratis i 7 dagar, sedan ett engångsköp på 59 kr",priceNote:"Alla funktioner ingår under provperioden. Ingen prenumeration: betala en gång och använd appen för alltid.",
-more:"Fler appar från Darosel ›",privacy:"Sekretess",support:"Support"};
-const SVH={promiseBig:"Ingen reklam. <span>Ingen prenumeration.</span>",s4items:"☐ Mjölk<br>☐ Bröd<br>☐ Kaffe"};
-const SVBADGE="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/sv-se",ENBADGE="assets/badges/download-on-the-app-store.svg";
+more:"Fler appar från Darosel ›",privacy:"Sekretess",support:"Support"},
+fi:{
+tag:"Viikkosi vihdoin selkeänä",
+intro:"Viikkokalenteri koko perheelle: muistiinpanot, tarkistuslistat, hälytykset ja tärkeät päivät sekä kunkin maan pyhäpäivät valmiina.",
+facts:"iPhone · 15 kieltä · Ei mainoksia · Ei tilausta",
+badgeAria:"Lataa WeekSpark App Storesta",
+badgeAlt:"Lataa App Storesta",
+videoAria:"WeekSparkin esittelyvideo",
+s1h:"Päiväsi kotinäytöllä",
+s1p:"Widget näyttää tämän päivän ja huomisen: kellonajat, tarkistuslistat ja tulevat syntymäpäivät. Yksi vilkaisu puhelimeen, ja tiedät, mitä on tulossa.",
+s1alt:"WeekSparkin widget kotinäytöllä: tänään ja huomenna",
+s2h:"Värikategoriat",
+s2p:"Anna jokaiselle värille nimi, kuten Työ, Koulu tai Treeni. Katso sitten, mitä on tänään, kuukausi kerrallaan tai kaikki yhdellä kertaa.",
+s2alt:"Värikategoriat ja yhden värin tulevat muistiinpanot",
+s3h:"Tarkistuslista kaikkeen",
+s3p:"Ostokset, pakkaaminen, joululahjat. Merkitse kohdat tehdyiksi sitä mukaa, ja avaa pitkä lista koko näytölle.",
+s3alt:"Pakkauslista avattuna koko näytölle",
+s4h:"Jaa perheen kanssa",
+s4p:"Lähetä lista tai muistiinpano tekstiviestillä tai WhatsAppilla. Se saapuu tavallisena tekstinä, jonka kuka tahansa voi lukea. Jos vastaanottajalla on WeekSpark, liitetystä listasta tulee taas tarkistuslista.",
+s4alt:"Ostoslista lähetettynä viestinä",
+s4list:"🛒 Ostokset",
+s5h:"Tärkeät päivät joka vuosi",
+s5p:"Syntymäpäivät ja vuosipäivät toistuvat joka vuosi, iän ja jäljellä olevien päivien kera. Et enää unohda yhtäkään syntymäpäivää.",
+s5alt:"Tärkeät päivät: syntymäpäiviä ja jäljellä olevat päivät",
+s6h:"Muistiinpanoon aika, väri ja hälytys",
+s6p:"Lisää kellonaika, valitse väri, aseta hälytys ja toista joka päivä, joka viikko, joka toinen viikko tai joka kuukausi.",
+s6alt:"Muistiinpanoja kellonaikoineen ja soiva hälytys",
+s7h:"15 kieltä, paikalliset pyhäpäivät",
+s7p:"Valitse 15 kielestä. Jokaisen kielen mukana tulevat maan pyhäpäivät, jotka näkyvät suoraan viikossasi.",
+s7alt:"Kielivalikko, jossa on 15 kieltä",
+s8h:"Vaalea tai tumma",
+s8p:"Vaihda vaalean ja tumman tilan välillä yhdellä napautuksella, milloin vain haluat.",
+s8alt:"Sama viikko tummassa ja vaaleassa tilassa",
+s9h:"Yksityinen alusta alkaen",
+s9p:"Ei tiliä eikä kirjautumista. Muistiinpanosi tallennetaan puhelimeesi, eikä WeekSpark kerää sinusta mitään tietoja.",
+s9alt:"Lukko: ei tiliä, ei mainoksia, tallennettu puhelimeesi",
+s9c1:"Ei tiliä",
+s9c2:"Ei mainoksia",
+s9c3:"Tallennettu puhelimeesi",
+promiseSmall:"Ei koskaan mainoksia viikossasi eikä kuukausimaksua. Kokeile 7 päivää ilmaiseksi ja maksa kerran, jos haluat pitää sovelluksen.",
+trialPill:"7 PÄIVÄÄ ILMAISEKSI",
+price:"7 päivää ilmaiseksi, sitten kertaosto",
+priceNote:"Kaikki ominaisuudet ovat käytössä kokeilujakson ajan. Ei tilausta: maksa kerran ja käytä aina.",
+more:"Lisää sovelluksia: Darosel ›",
+privacy:"Tietosuoja",
+support:"Tuki"},
+nb:{
+tag:"Uken din, endelig oversiktlig",
+intro:"En ukekalender for hele familien: notater, sjekklister, alarmer og viktige datoer, med helligdagene i hvert land innebygd.",
+facts:"iPhone · 15 språk · Ingen reklame · Ingen abonnement",
+badgeAria:"Last ned WeekSpark fra App Store",
+badgeAlt:"Last ned fra App Store",
+videoAria:"Forhåndsvideo for WeekSpark",
+s1h:"Dagen på hjemskjermen",
+s1p:"Widgeten viser i dag og i morgen, med klokkeslett, sjekklister og kommende bursdager. Ett blikk på telefonen, og du vet hva som skjer.",
+s1alt:"WeekSparks widget på hjemskjermen med i dag og i morgen",
+s2h:"Fargekategorier",
+s2p:"Gi hver farge et navn, som Jobb, Skole eller Trening. Se hva som gjelder i dag, måned for måned eller alt på én gang.",
+s2alt:"Fargekategorier med kommende notater i én farge",
+s3h:"Sjekklister til alt",
+s3p:"Handling, pakking, julegaver. Kryss av etter hvert, og åpne listen i fullskjerm når den blir lang.",
+s3alt:"En pakkeliste åpnet i fullskjerm",
+s4h:"Del med familien",
+s4p:"Send en liste eller et notat på SMS eller WhatsApp. Det kommer frem som vanlig tekst som alle kan lese, og har mottakeren WeekSpark, blir en innlimt liste til en sjekkliste igjen.",
+s4alt:"En handleliste sendt som melding",
+s4list:"🛒 Handleliste",
+s5h:"Viktige datoer, hvert år",
+s5p:"Bursdager og merkedager kommer tilbake hvert år, med alder og nedtelling. Glem aldri en bursdag igjen.",
+s5alt:"Viktige datoer med bursdager og nedtelling",
+s6h:"Notater med tid, farge og alarm",
+s6p:"Legg til et klokkeslett, velg en farge, sett en alarm, og gjenta hver dag, hver uke, annenhver uke eller hver måned.",
+s6alt:"Notater med klokkeslett og en alarm som ringer",
+s7h:"15 språk, lokale helligdager",
+s7p:"Velg blant 15 språk. Hvert språk har landets helligdager innebygd, markert rett i uken din.",
+s7alt:"Språkmenyen med 15 språk",
+s8h:"Lyst eller mørkt",
+s8p:"Bytt mellom lyst og mørkt med ett trykk, når du vil.",
+s8alt:"Samme uke i mørk og lys modus",
+s9h:"Privat fra starten av",
+s9p:"Ingen konto og ingen innlogging. Notatene lagres på telefonen din, og WeekSpark samler ikke inn noen opplysninger om deg.",
+s9alt:"En lås: ingen konto, ingen reklame, lagret på telefonen",
+s9c1:"Ingen konto",
+s9c2:"Ingen reklame",
+s9c3:"Lagret på telefonen",
+promiseSmall:"Aldri en annonse i uken din, og aldri en månedsavgift. Prøv gratis i 7 dager, og betal én gang hvis du vil beholde appen.",
+trialPill:"7 DAGER GRATIS",
+price:"Gratis i 7 dager, deretter et engangskjøp",
+priceNote:"Alle funksjoner er med i prøveperioden. Ingen abonnement: betal én gang og bruk appen for alltid.",
+more:"Flere apper fra Darosel ›",
+privacy:"Personvern",
+support:"Support"},
+da:{
+tag:"Din uge, endelig overskuelig",
+intro:"En ugekalender til hele familien: noter, tjeklister, alarmer og vigtige datoer, med hvert lands helligdage indbygget.",
+facts:"iPhone · 15 sprog · Ingen reklamer · Intet abonnement",
+badgeAria:"Hent WeekSpark i App Store",
+badgeAlt:"Hent i App Store",
+videoAria:"Præsentationsvideo for WeekSpark",
+s1h:"Dagen på hjemmeskærmen",
+s1p:"Widgetten viser i dag og i morgen med klokkeslæt, tjeklister og kommende fødselsdage. Ét blik på telefonen, og du ved, hvad der skal ske.",
+s1alt:"WeekSparks widget på hjemmeskærmen med i dag og i morgen",
+s2h:"Farvekategorier",
+s2p:"Giv hver farve et navn, f.eks. Arbejde, Skole eller Træning. Se derefter, hvad der gælder i dag, måned for måned eller det hele på én gang.",
+s2alt:"Farvekategorier med kommende noter i én farve",
+s3h:"Tjeklister til alt",
+s3p:"Indkøb, pakning, julegaver. Kryds af undervejs, og åbn listen i fuld skærm, når den bliver lang.",
+s3alt:"En pakkeliste åbnet i fuld skærm",
+s4h:"Del med familien",
+s4p:"Send en liste eller en note på sms eller WhatsApp. Den kommer frem som almindelig tekst, som alle kan læse, og har modtageren WeekSpark, bliver en indsat liste til en tjekliste igen.",
+s4alt:"En indkøbsliste sendt som besked",
+s4list:"🛒 Indkøb",
+s5h:"Vigtige datoer, hvert år",
+s5p:"Fødselsdage og mærkedage kommer igen hvert år med alder og nedtælling. Glem aldrig en fødselsdag igen.",
+s5alt:"Vigtige datoer med fødselsdage og nedtælling",
+s6h:"Noter med tid, farve og alarm",
+s6p:"Tilføj et klokkeslæt, vælg en farve, sæt en alarm, og gentag hver dag, hver uge, hver anden uge eller hver måned.",
+s6alt:"Noter med klokkeslæt og en alarm, der ringer",
+s7h:"15 sprog, lokale helligdage",
+s7p:"Vælg mellem 15 sprog. Hvert sprog har landets helligdage indbygget, markeret direkte i din uge.",
+s7alt:"Sprogmenuen med 15 sprog",
+s8h:"Lyst eller mørkt",
+s8p:"Skift mellem lyst og mørkt med ét tryk, når du har lyst.",
+s8alt:"Den samme uge i mørk og lys tilstand",
+s9h:"Privat fra starten",
+s9p:"Ingen konto og intet login. Dine noter gemmes på din telefon, og WeekSpark indsamler ingen oplysninger om dig.",
+s9alt:"En lås: ingen konto, ingen reklamer, gemt på telefonen",
+s9c1:"Ingen konto",
+s9c2:"Ingen reklamer",
+s9c3:"Gemt på telefonen",
+promiseSmall:"Aldrig en reklame i din uge og aldrig en månedlig betaling. Prøv gratis i 7 dage, og betal én gang, hvis du vil beholde appen.",
+trialPill:"7 DAGE GRATIS",
+price:"Gratis i 7 dage, derefter et engangskøb",
+priceNote:"Alle funktioner er med i prøveperioden. Intet abonnement: betal én gang, og brug appen for altid.",
+more:"Flere apps fra Darosel ›",
+privacy:"Privatliv",
+support:"Support"}};
+const TH={sv:{promiseBig:"Ingen reklam. <span>Ingen prenumeration.</span>",s4items:"☐ Mjölk<br>☐ Bröd<br>☐ Kaffe"},
+fi:{
+promiseBig:"Ei mainoksia. <span>Ei tilausta.</span>",
+s4items:"☐ Maito<br>☐ Leipä<br>☐ Kahvi"},
+nb:{
+promiseBig:"Ingen reklame. <span>Ingen abonnement.</span>",
+s4items:"☐ Melk<br>☐ Brød<br>☐ Kaffe"},
+da:{
+promiseBig:"Ingen reklamer. <span>Intet abonnement.</span>",
+s4items:"☐ Mælk<br>☐ Brød<br>☐ Kaffe"}};
+const LANGS=['sv','fi','nb','da','en'],LABEL={sv:'Språk',fi:'Kieli',nb:'Språk',da:'Sprog',en:'Language'};
 const EN={},ENH={},ENA={},ENALT={};
-document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(k in SVH)ENH[k]=e.innerHTML;else EN[k]=e.textContent});
+const meta=n=>document.querySelector('meta[name="'+n+'"]');
+document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(k in TH.sv)ENH[k]=e.innerHTML;else EN[k]=e.textContent});
 document.querySelectorAll('[data-th]').forEach(e=>{ENH[e.dataset.th]=e.innerHTML});
 document.querySelectorAll('[data-t-aria]').forEach(e=>{ENA[e.dataset.tAria]=e.getAttribute('aria-label')});
 document.querySelectorAll('[data-t-alt]').forEach(e=>{ENALT[e.dataset.tAlt]=e.alt});
-const pick=(sv,k,svd,end)=>sv&&svd[k]!=null?svd[k]:end[k];
-const apply=l=>{const sv=l==='sv';
+const pick=(k,d,end)=>d&&d[k]!=null?d[k]:end[k];
+const apply=l=>{const D=T[l],H=TH[l];
  document.documentElement.lang=l;
- document.title=sv?'WeekSpark — Din vecka, äntligen tydlig':'WeekSpark — Your week, finally clear';
- document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(k in SVH)e.innerHTML=pick(sv,k,SVH,ENH);else e.textContent=pick(sv,k,SV,EN)});
- document.querySelectorAll('[data-th]').forEach(e=>{e.innerHTML=pick(sv,e.dataset.th,SVH,ENH)});
- document.querySelectorAll('[data-t-aria]').forEach(e=>{e.setAttribute('aria-label',pick(sv,e.dataset.tAria,SV,ENA))});
- document.querySelectorAll('[data-t-alt]').forEach(e=>{e.alt=pick(sv,e.dataset.tAlt,SV,ENALT)});
- document.querySelectorAll('img[data-shot]').forEach(i=>{i.src='assets/screens/'+l+'-'+i.dataset.shot+'.jpg'});
- document.querySelectorAll('a[data-href]').forEach(a=>{a.href=a.dataset.href+'.html#'+l});
- document.querySelectorAll('img.storebadge').forEach(i=>{i.onerror=()=>{i.onerror=null;i.src=ENBADGE};i.src=sv?SVBADGE:ENBADGE});
+ document.title=meta('x-title-'+l).content;
+ meta('description').content=meta('x-desc-'+l).content;
+ document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(k in ENH)e.innerHTML=pick(k,H,ENH);else e.textContent=pick(k,D,EN)});
+ document.querySelectorAll('[data-th]').forEach(e=>{e.innerHTML=pick(e.dataset.th,H,ENH)});
+ document.querySelectorAll('[data-t-aria]').forEach(e=>{e.setAttribute('aria-label',pick(e.dataset.tAria,D,ENA))});
+ document.querySelectorAll('[data-t-alt]').forEach(e=>{e.alt=pick(e.dataset.tAlt,D,ENALT)});
+ // Skärmbilderna finns på svenska och engelska; övriga språk visar de engelska.
+ document.querySelectorAll('img[data-shot]').forEach(i=>{i.src='assets/screens/'+(l==='sv'?'sv':'en')+'-'+i.dataset.shot+'.jpg'});
+ document.querySelectorAll('img.storebadge').forEach(i=>{i.src='assets/badges/app-store-'+l+'.svg'});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
- document.querySelector('.lang').setAttribute('aria-label',sv?'Språk':'Language')};
-const norm=v=>v==='sv'||v==='en'?v:null;
+ document.querySelector('.lang').setAttribute('aria-label',LABEL[l])};
+const norm=v=>{v=String(v||'').toLowerCase();if(/^(nb|no|nn)\b/.test(v))return 'nb';v=v.split('-')[0];return LANGS.includes(v)?v:null};
+const save=l=>{try{localStorage.setItem('lang',l)}catch(e){}};
 let q=null;try{q=norm(new URLSearchParams(location.search).get('lang'))}catch(e){}
 let saved=null;try{saved=norm(localStorage.getItem('lang'))}catch(e){}
-const nav=(navigator.languages&&navigator.languages[0])||navigator.language||'';
-apply(q||saved||(/^sv/i.test(nav)?'sv':'en'));
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;apply(l);
- try{localStorage.setItem('lang',l)}catch(e){}
+const nav=(navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language]).map(norm).find(Boolean);
+if(q)save(q);
+apply(q||saved||nav||'en');
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;apply(l);save(l);
  if(q){try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}}}));})();
 </script>
 </body>
